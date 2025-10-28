@@ -1,0 +1,121 @@
+@model LoveCalculator.Models.LoveFormModel
+
+@{
+    ViewData["Title"] = "Calculate Love";
+}
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(270deg, #ff9a9e, #fad0c4, #fbc2eb, #a1c4fd, #c2e9fb);
+        background-size: 1000% 1000%;
+        animation: gradientFlow 15s ease infinite;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    @@keyframes gradientFlow {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+    }
+
+    .center-wrapper {
+        width: 100%;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .form-container {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(12px);
+        border-radius: 20px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        padding: 40px;
+        width: 100%;
+        max-width: 450px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .form-container:hover {
+        transform: scale(1.03);
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+    }
+
+    .form-control, .form-select {
+        border-radius: 10px;
+        transition: all 0.3s ease;
+    }
+
+    .form-control:hover, .form-select:hover {
+        border-color: #ff758c;
+        box-shadow: 0 0 10px #ff758c;
+    }
+
+    .btn-love {
+        background: linear-gradient(135deg, #ff758c, #ff7eb3);
+        color: white;
+        border: none;
+        border-radius: 12px;
+        padding: 12px;
+        font-size: 1.1rem;
+        transition: all 0.3s ease;
+    }
+
+    .btn-love:hover {
+        background: linear-gradient(135deg, #ff4b2b, #ff416c);
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(255, 99, 132, 0.4);
+    }
+
+    h1 {
+        text-align: center;
+        color: #ff3366;
+        margin-bottom: 20px;
+    }
+</style>
+
+<div class="center-wrapper">
+    <div class="form-container">
+        <h1>💖 Love Calculator 💖</h1>
+
+        <form asp-action="Calculate" method="post">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+            <div class="mb-3">
+                <label asp-for="NameA" class="form-label">Your Name</label>
+                <input asp-for="NameA" class="form-control" maxlength="50" placeholder="Enter your name" />
+                <span asp-validation-for="NameA" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="NameB" class="form-label">Partner's Name</label>
+                <input asp-for="NameB" class="form-control" maxlength="50" placeholder="Enter partner's name" />
+                <span asp-validation-for="NameB" class="text-danger"></span>
+            </div>
+
+            <div class="mb-3">
+                <label asp-for="BoyfriendOrGirlfriend" class="form-label">Relationship Type</label>
+                <select asp-for="BoyfriendOrGirlfriend" class="form-select">
+                    <option value="">Select one...</option>
+                    <option value="Boyfriend">Boyfriend</option>
+                    <option value="Girlfriend">Girlfriend</option>
+                </select>
+                <span asp-validation-for="BoyfriendOrGirlfriend" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn-love w-100">💘 Calculate Love 💘</button>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,25 @@
+{
+  "Files": [
+    {
+      "Id": "C:\\workspace\\LoveCalculator\\wwwroot\\css\\site.css",
+      "PackagePath": "staticwebassets\\css\\site.css"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.LoveCalculator.Microsoft.AspNetCore.StaticWebAssets.props",
+      "PackagePath": "build\\Microsoft.AspNetCore.StaticWebAssets.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.build.LoveCalculator.props",
+      "PackagePath": "build\\LoveCalculator.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildMultiTargeting.LoveCalculator.props",
+      "PackagePath": "buildMultiTargeting\\LoveCalculator.props"
+    },
+    {
+      "Id": "obj\\Debug\\net8.0\\staticwebassets\\msbuild.buildTransitive.LoveCalculator.props",
+      "PackagePath": "buildTransitive\\LoveCalculator.props"
+    }
+  ],
+  "ElementsToRemove": []
+}
